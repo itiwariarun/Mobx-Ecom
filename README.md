@@ -1,40 +1,146 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# 🛒 React E-commerce App
 
-## Getting Started
+A simple e-commerce application built with **React + TypeScript**, **MobX** for state management, and **React Router** for navigation.
+Includes product listing, filtering, sorting, cart management, and an order success flow.
+End-to-end tests are written with **Cypress**.
 
-First, run the development server:
+---
+
+## 🚀 Features
+
+* Browse products by category
+* Sort products by price (low → high, high → low)
+* View product details
+* Add products to cart
+* Increment, decrement, and remove items in cart
+* Checkout and view order success summary
+
+---
+
+## 🛠️ Tech Stack
+
+* **Frontend**: React, TypeScript, Tailwind CSS, Headless UI
+* **State Management**: MobX
+* **Routing**: React Router v6
+* **API**: Mock `fetchProducts` & `fetchCategories` services
+* **Testing**: Cypress (E2E)
+
+---
+
+## 📦 Installation
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Clone repository
+git clone https://github.com/itiwariarun/Mobx-Ecom.git
+cd ecommerce-app
+
+# Install dependencies
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+## ▶️ Running the App
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+```bash
+# Start development server
+npm start
+```
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+App will be available at: [http://localhost:3000](http://localhost:3000)
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 🧪 Running Cypress Tests
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+# Start the dev server first
+npm start
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+# In another terminal, run Cypress
+npm run cypress:open
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Run headless:
 
-## Deploy on Vercel
+```bash
+npm run cypress:run
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+## ✅ Cypress Test Scenarios
+
+Our Cypress suite covers the full e-commerce flow:
+
+1. **Product Display On Home Page**
+2. **Navigate to Product Details Page**
+
+---
+
+## 📂 Project Structure
+
+```
+ecommerce-app/
+├── cypress/                 # Cypress test cases
+├── public/                  # Static assets
+│   ├── favicon.ico
+│   ├── index.html
+│   ├── manifest.json
+│   └── ...
+├── src/
+│   ├── components/          # UI components
+│   │   ├── hooks/
+│   │   │   ├── useCategory.ts
+│   │   │   └── useProduct.ts
+│   │   ├── icons/
+│   │   │   ├── Bag.tsx
+│   │   │   └── Cart.tsx
+│   │   ├── Categories.tsx
+│   │   ├── CartSidebar.tsx
+│   │   ├── Footer.tsx
+│   │   ├── MobileFilters.tsx
+│   │   ├── Navbar.tsx
+│   │   ├── ProductGrid.tsx
+│   │   ├── Ratting.tsx
+│   │   └── SortMenu.tsx
+│   │
+│   ├── pages/               # Page-level components
+│   │   ├── Cart.tsx
+│   │   ├── Home.tsx
+│   │   ├── Order.tsx
+│   │   └── ProductDetail.tsx
+│   │
+│   ├── services/            # API services
+│   │   └── api.ts
+│   │
+│   ├── store/               # MobX store
+│   │   └── index.ts
+│   │
+│   │
+│   ├── type/                # ts interfaces
+│   │   └── index.ts
+│   │
+│   ├── utils/               # Utility functions
+│   │   ├── constants.ts
+│   │   └── index.ts
+│   │
+│   ├── App.tsx              # Main app component
+│   └── index.tsx            # Entry point
+│
+├── package.json
+└── README.md
+```
+
+---
+
+## 🎯 Next Steps
+
+* Add authentication
+* Connect with real backend for cart flow
+
+---
+
+## 📜 License
+
+MIT License © 2025
